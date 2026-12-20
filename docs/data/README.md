@@ -1,6 +1,20 @@
 # VitalDB 术中监护数据提取与处理
 
-![VitalDB 数据筛选与特征时间轴](../vitaldb-flow.png)
+## VitalDB 有哪些数据
+
+VitalDB 是韩国首尔大学医院的公开术中监护数据库，包含 6,388 台非心脏手术。数据分为病例信息、术中监护和检验结果。病例表一行对应一台手术；监护记录按通道保存时间戳和读数；检验表一行对应一项检验结果。[数据论文](https://doi.org/10.1038/s41597-022-01411-5) · [官方字段说明](https://vitaldb.net/docs/?documentId=OpenDataset%2FOverview.md)
+
+[下载 Excel：VitalDB 全字段与实验输入](https://raw.githubusercontent.com/nandalock/vitaldb-pgft/main/docs/data/vitaldb-fields.xlsx)。工作簿列出公开目录中的 74 个病例字段、196 个监护通道和 34 个检验项目，并标注本实验使用的信号。不同病例不一定都有同样的通道。
+
+**病例表原始记录节选**（保留 CSV 原字段和数值）
+
+<a href="./vitaldb-case-preview.png"><img src="./vitaldb-case-preview.png" alt="VitalDB 病例表原始记录节选" width="710"></a>
+
+**病例 1 的完整输入窗口**（标准化前）
+
+<a href="./vitaldb-model-input-preview.png"><img src="./vitaldb-model-input-preview.png" alt="5 个分钟点的四路信号和个人 MAP 参考" width="710"></a>
+
+表格和图片取自 VitalDB 公开数据或其处理结果，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；不包含合作医院数据。
 
 ## 数据获取
 
