@@ -1,0 +1,4 @@
+fullscan/
+__pycache__/
+*.zip
+*.tmp

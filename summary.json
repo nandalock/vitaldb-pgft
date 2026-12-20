@@ -1,0 +1,25 @@
+{
+  "candidate_cases": 2476,
+  "candidate_patients": 2419,
+  "incomplete_download_cases": 0,
+  "unresolved_track_failures": 0,
+  "MAP_missing_track_failures": 0,
+  "MAP": {
+    "cases": 2301,
+    "patients": 2252,
+    "positive_windows": 34273,
+    "labeled_windows": 379317,
+    "patients_with_positive_windows": 1601,
+    "patients_with_evaluable_onsets": 1601,
+    "evaluable_new_onsets": 9039
+  },
+  "multi": {
+    "cases": 2293,
+    "patients": 2246,
+    "positive_windows": 33582,
+    "labeled_windows": 374611,
+    "patients_with_positive_windows": 1596,
+    "patients_with_evaluable_onsets": 1596,
+    "evaluable_new_onsets": 8868
+  }
+}
