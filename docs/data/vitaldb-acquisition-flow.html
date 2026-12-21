@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VitalDB 数据获取流程</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#152b3c;font:17px/1.55 "Noto Sans CJK SC","Microsoft YaHei",sans-serif}main{max-width:1180px;margin:auto;padding:18px 10px 28px}.viewport{overflow:auto}.viewport svg{display:block;min-width:880px;width:100%;height:auto}.example{padding:22px 26px;margin:4px 42px 16px;border:1px solid #cfdae2;border-left:4px solid #365b7a;border-radius:8px}.example[hidden]{display:none}h2{font-size:22px;margin:0 0 7px}p{margin:8px 0 13px}.grid{overflow:auto}table{border-collapse:collapse}thead{background:#edf4fa}td,th{padding:8px 17px;text-align:left;border-bottom:1px solid #cfdae2;white-space:nowrap}a{color:#225580;text-underline-offset:3px}footer{margin:18px 42px 0}@media(max-width:700px){.example,footer{margin-inline:12px}.example{padding:16px}.viewport svg{min-width:820px}}
+</style></head><body><main><div class="viewport"><svg xmlns="http://www.w3.org/2000/svg" width="1160" height="626" viewBox="0 0 1160 626" role="group" aria-labelledby="figure-title">
+<title id="figure-title">VitalDB 数据获取流程</title>
+<style>
+.node{cursor:pointer}.node rect{transition:fill .12s ease}.node:hover rect,.node:focus rect,.node.active rect{fill:#DCEBF6;stroke:#254B68;stroke-width:2.6}
+.node:focus{outline:none}.node text{pointer-events:none}
+</style>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8.8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 5L0 10Z" fill="#435667"/></marker></defs>
+<rect width="1160" height="626" fill="#fff"/>
+<g font-family="'Noto Sans CJK SC','Microsoft YaHei',sans-serif" fill="#152b3c">
+<text x="42" y="54" font-family="sans-serif" font-size="27" font-weight="700">A</text><text x="75" y="54" font-size="28" font-weight="700">VitalDB 原始数据获取</text>
+<g fill="none" stroke="#435667" stroke-width="1.85" stroke-linejoin="round"><path d="M292 151H450" marker-end="url(#arrow)"/><path d="M710 151H868" marker-end="url(#arrow)"/><path d="M167 195V304H450" marker-end="url(#arrow)"/></g>
+<g fill="#33495b" font-size="17" text-anchor="middle">
+<text x="371" y="136">手术编号 + 信号名</text>
+<text x="789" y="136">按通道编号下载</text>
+<text x="306" y="288">按同一手术编号查</text>
+</g>
+<a class="node" href="#cases" aria-label="查看病例表示例">
+<rect x="42" y="107" width="250" height="88" rx="8" fill="#EDF4FA" stroke="#365B7A" stroke-width="1.5"/><text x="167" y="143" font-size="24" font-weight="700" text-anchor="middle">病例表</text><text x="167" y="171" font-size="17" text-anchor="middle" fill="#33495b">手术编号与起止时间</text>
+</a>
+<a class="node" href="#tracks" aria-label="查看监护目录示例">
+<rect x="460" y="107" width="250" height="88" rx="8" fill="#EDF4FA" stroke="#365B7A" stroke-width="1.5"/><text x="585" y="143" font-size="24" font-weight="700" text-anchor="middle">监护目录</text><text x="585" y="171" font-size="17" text-anchor="middle" fill="#33495b">手术编号、信号名和通道编号</text>
+</a>
+<a class="node" href="#map" aria-label="查看原始监护读数示例">
+<rect x="878" y="107" width="250" height="88" rx="8" fill="#EDF4FA" stroke="#365B7A" stroke-width="1.5"/><text x="1003" y="143" font-size="24" font-weight="700" text-anchor="middle">原始监护读数</text><text x="1003" y="171" font-size="17" text-anchor="middle" fill="#33495b">记录时间与监测值</text>
+</a>
+<a class="node" href="#labs" aria-label="查看检验结果示例">
+<rect x="460" y="260" width="250" height="88" rx="8" fill="#F4F6F7" stroke="#5A6C76" stroke-width="1.5"/><text x="585" y="296" font-size="24" font-weight="700" text-anchor="middle">检验结果</text><text x="585" y="324" font-size="17" text-anchor="middle" fill="#33495b">检验时间、项目和结果</text>
+</a>
+<path d="M42 382H1118" stroke="#BECBD2" stroke-width="1.2"/>
+<text x="42" y="431" font-family="sans-serif" font-size="27" font-weight="700" fill="#152b3c">B</text>
+<text x="75" y="431" font-size="28" font-weight="700" fill="#152b3c">本研究的实验数据提取与构建</text>
+<path d="M222 527H257" stroke="#435667" stroke-width="1.75" marker-end="url(#arrow)"/>
+<a class="node" href="#screen" aria-label="查看筛选手术详情">
+<rect x="42" y="468" width="180" height="120" rx="8" fill="#F0F6F4" stroke="#476C65" stroke-width="1.5"/><text x="132" y="498" font-size="21" font-weight="700" text-anchor="middle" fill="#193C37">筛选手术</text>
+<text x="132" y="525" font-size="16" text-anchor="middle" fill="#33495b">成人全麻，≥10 分钟</text>
+<text x="132" y="546" font-size="16" text-anchor="middle" fill="#33495b">有有创 MAP 记录</text>
+<text x="132" y="567" font-size="16" text-anchor="middle" fill="#33495b">逐台核验 2,476 台</text>
+</a>
+<path d="M446 527H481" stroke="#435667" stroke-width="1.75" marker-end="url(#arrow)"/>
+<a class="node" href="#signals" aria-label="查看下载四路体征详情">
+<rect x="266" y="468" width="180" height="120" rx="8" fill="#F0F6F4" stroke="#476C65" stroke-width="1.5"/><text x="356" y="498" font-size="21" font-weight="700" text-anchor="middle" fill="#193C37">下载四路体征</text>
+<text x="356" y="525" font-size="16" text-anchor="middle" fill="#33495b">有创 MAP、心率</text>
+<text x="356" y="546" font-size="16" text-anchor="middle" fill="#33495b">血氧、呼末二氧化碳</text>
+</a>
+<path d="M670 527H705" stroke="#435667" stroke-width="1.75" marker-end="url(#arrow)"/>
+<a class="node" href="#minutes" aria-label="查看按分钟对齐详情">
+<rect x="490" y="468" width="180" height="120" rx="8" fill="#F0F6F4" stroke="#476C65" stroke-width="1.5"/><text x="580" y="498" font-size="21" font-weight="700" text-anchor="middle" fill="#193C37">按分钟对齐</text>
+<text x="580" y="525" font-size="16" text-anchor="middle" fill="#33495b">手术起止范围内</text>
+<text x="580" y="546" font-size="16" text-anchor="middle" fill="#33495b">每分钟取各信号</text>
+<text x="580" y="567" font-size="16" text-anchor="middle" fill="#33495b">最后一个有效读数</text>
+</a>
+<path d="M894 527H929" stroke="#435667" stroke-width="1.75" marker-end="url(#arrow)"/>
+<a class="node" href="#windows" aria-label="查看构建预测样本详情">
+<rect x="714" y="468" width="180" height="120" rx="8" fill="#F0F6F4" stroke="#476C65" stroke-width="1.5"/><text x="804" y="498" font-size="21" font-weight="700" text-anchor="middle" fill="#193C37">构建预测样本</text>
+<text x="804" y="525" font-size="16" text-anchor="middle" fill="#33495b">近 5 个分钟点作输入</text>
+<text x="804" y="546" font-size="16" text-anchor="middle" fill="#33495b">未来 5 分钟定标签</text>
+<text x="804" y="567" font-size="16" text-anchor="middle" fill="#33495b">MAP &lt;65 mmHg</text>
+</a>
+<a class="node" href="#compare" aria-label="查看划分与对照详情">
+<rect x="938" y="468" width="180" height="120" rx="8" fill="#F0F6F4" stroke="#476C65" stroke-width="1.5"/><text x="1028" y="498" font-size="21" font-weight="700" text-anchor="middle" fill="#193C37">划分与对照</text>
+<text x="1028" y="525" font-size="16" text-anchor="middle" fill="#33495b">按患者划分数据</text>
+<text x="1028" y="546" font-size="16" text-anchor="middle" fill="#33495b">对比直接拼接与门控</text>
+<text x="1028" y="567" font-size="16" text-anchor="middle" fill="#33495b">本轮不用留出测试集</text>
+</a></g></svg></div><section id="cases" class="example">
+<h2>病例 1：病例表</h2><p>每行对应一台手术。这里先取病例 1 的手术编号，再用这个编号去查监护和检验。</p>
+<div class="grid"><table><thead><tr><th>手术编号（caseid）</th><th>年龄（岁）</th><th>麻醉方式</th><th>手术开始（相对秒）</th></tr></thead><tbody><tr><td>1</td><td>77</td><td>全身麻醉</td><td>1668</td></tr></tbody></table></div>
+<p><a href="https://api.vitaldb.net/cases" target="_blank" rel="noopener noreferrer">打开 VitalDB 原始 CSV 接口</a></p>
+</section><section id="tracks" class="example">
+<h2>病例 1：监护目录</h2><p>用手术编号和信号名找到通道编号。这张目录告诉你该去哪下载，不包含血压数值。</p>
+<div class="grid"><table><thead><tr><th>手术编号（caseid）</th><th>信号名（tname）</th><th>通道编号（tid）</th></tr></thead><tbody><tr><td>1</td><td>Solar8000/ART_MBP</td><td>5e68ffda69677a28dca49f361e088903239fd1cf</td></tr></tbody></table></div>
+<p><a href="https://api.vitaldb.net/trks" target="_blank" rel="noopener noreferrer">打开 VitalDB 原始 CSV 接口</a></p>
+</section><section id="map" class="example">
+<h2>病例 1：原始监护读数</h2><p>用通道编号下载病例 1 的血压记录。这里是原始数值，还没有按分钟处理。</p>
+<div class="grid"><table><thead><tr><th>记录时间（相对秒）</th><th>有创平均动脉压（mmHg）</th></tr></thead><tbody><tr><td>1739.970</td><td>67</td></tr><tr><td>1741.970</td><td>67</td></tr><tr><td>1743.970</td><td>67</td></tr><tr><td>1745.970</td><td>68</td></tr></tbody></table></div>
+<p><a href="https://api.vitaldb.net/5e68ffda69677a28dca49f361e088903239fd1cf" target="_blank" rel="noopener noreferrer">打开 VitalDB 原始 CSV 接口</a></p>
+</section><section id="labs" class="example">
+<h2>病例 1：检验结果</h2><p>检验表用同一个手术编号筛选，不需要查监护目录或通道编号。</p>
+<div class="grid"><table><thead><tr><th>手术编号（caseid）</th><th>检验时间（相对秒）</th><th>项目</th><th>结果</th></tr></thead><tbody><tr><td>1</td><td>3060</td><td>pH</td><td>7.46</td></tr><tr><td>1</td><td>12609</td><td>血红蛋白（hb）</td><td>13.4</td></tr><tr><td>1</td><td>12614</td><td>肌酐（cr）</td><td>0.88</td></tr></tbody></table></div>
+<p><a href="https://api.vitaldb.net/labs" target="_blank" rel="noopener noreferrer">打开 VitalDB 原始 CSV 接口</a></p>
+</section><section id="screen" class="example"><h2>筛选并核验候选手术</h2><p>从病例表选年龄 ≥18 岁、接受全身麻醉且记录的手术时长 ≥10 分钟的手术，排除胸外科和血管手术，再从监护目录确认有有创 MAP 通道。按这一口径逐台核验 2,476 台候选手术；这不是最后用于本轮训练的患者数。</p></section><section id="signals" class="example"><h2>依通道编号下载四路记录</h2><p>用手术编号和信号名从监护目录查通道编号，再分别下载：有创平均动脉压（Solar8000/ART_MBP）、心率（Solar8000/HR）、血氧（Solar8000/PLETH_SPO2）、呼气末二氧化碳（Solar8000/ETCO2）。本轮不用检验表或波形作为模型输入。</p></section><section id="minutes" class="example"><h2>把原始读数对齐到分钟</h2><p>在记录的手术起止范围内划分完整分钟。四路信号分别取每分钟结束前最后一个有效读数；无有效读数则记缺失，不沿用上一次记录。不同信号在同一分钟里取到的读数不一定来自同一秒。</p></section><section id="windows" class="example"><h2>用过去做输入，用未来做标签</h2><p>当前 MAP ≥65 mmHg 且近期四路读数齐全时，以当前及前 4 个分钟点的 5 × 4 数值作为输入；个人参考可用时，再加同一手术更早的 MAP 参考及偏离量。未来 5 个分钟点中任一点 MAP &lt;65 mmHg 为阳性；五点均有效且 ≥65 mmHg 为阴性；其余不标。未来值不进模型。</p><p><strong>病例 1：处理后的输入示例（标准化前）</strong></p><div class="grid"><table><thead><tr><th>相对当前时间</th><th>有创 MAP</th><th>心率</th><th>血氧</th><th>呼末二氧化碳</th></tr></thead><tbody><tr><td>前 4 分钟</td><td>131</td><td>113</td><td>100</td><td>32</td></tr><tr><td>前 3 分钟</td><td>127</td><td>108</td><td>100</td><td>32</td></tr><tr><td>前 2 分钟</td><td>125</td><td>104</td><td>100</td><td>32</td></tr><tr><td>前 1 分钟</td><td>119</td><td>101</td><td>100</td><td>32</td></tr><tr><td>当前</td><td>115</td><td>95</td><td>100</td><td>32</td></tr></tbody></table></div></section><section id="compare" class="example"><h2>按患者分组做对照</h2><p>本轮用训练集 1,558 人和验证集 335 人。同一患者的手术不跨组。使用相同输入对比直接拼接和个体化门控；不在本轮使用 335 人的留出测试集或合作医院数据。</p></section><footer>数据来源：<a href="https://vitaldb.net/docs/?documentId=API%2FWeb_API_OpenDataset.md">VitalDB 开放数据 API</a> · <a href="https://doi.org/10.1038/s41597-022-01411-5">Lee 等，Scientific Data，2022</a></footer>
+<script>
+const nodes=[...document.querySelectorAll('.node')], sections=[...document.querySelectorAll('.example')];
+function show(){
+ const raw=location.hash.slice(1);
+ const id=sections.some(s=>s.id===raw)?raw:'cases';
+ for(const s of sections)s.hidden=s.id!==id;
+ for(const n of nodes){
+  const selected=n.getAttribute('href')==='#'+id;
+  n.classList.toggle('active',selected);n.setAttribute('aria-current',selected?'true':'false');
+ }
+}
+window.addEventListener('hashchange',show);show();
+</script></main></body></html>
