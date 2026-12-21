@@ -62,6 +62,8 @@ VitalDB 是韩国首尔大学医院公开的术中监护数据库，包含 6,388
 
 筛选年龄 ≥18 岁、全身麻醉、记录的手术时长 ≥10 分钟且有有创平均动脉压（MAP）通道的病例，排除胸外科及血管手术。共逐台核验 2,476 台候选手术，检查监护通道和可用的时间窗。[筛选规则与核验记录](https://github.com/nandalock/vitaldb-pgft/blob/main/docs/vitaldb-data-audit.md)
 
+**入选病例示例：** [手术 65：远端胃切除术](./vitaldb-case-examples.md#手术-65) · [手术 191：子宫切除术](./vitaldb-case-examples.md#手术-191) · [手术 1038：肾切除术](./vitaldb-case-examples.md#手术-1038)
+
 ## 数据对齐
 
 | 指标 | VitalDB 通道 |
