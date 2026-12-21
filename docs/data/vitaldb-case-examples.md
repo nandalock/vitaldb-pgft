@@ -10,6 +10,8 @@
 
 ### 模型输入与标签
 
+[下载手术 65 的完整模型输入与标签（JSON）](https://raw.githubusercontent.com/nandalock/vitaldb-pgft/main/docs/data/examples/case-65-pgft-input.json)
+
 **预测时点：手术开始后 20分32秒。** 以下为标准化前的实际特征值。
 
 | 相对预测时点 | 距手术开始 | 有创 MAP（mmHg） | 心率（次/分） | SpO₂（%） | EtCO₂（mmHg） |
@@ -41,11 +43,13 @@
 | 可判定窗口 / 其中阳性 | 140 / 0 |
 | 实验划分 | 训练集 |
 
-[下载手术 65 的原始有创 MAP 记录](https://api.vitaldb.net/bb1550b0015c285ec8cb37240ffa0c752964c792)
+
 
 ## 手术 191
 
 ### 模型输入与标签
+
+[下载手术 191 的完整模型输入与标签（JSON）](https://raw.githubusercontent.com/nandalock/vitaldb-pgft/main/docs/data/examples/case-191-pgft-input.json)
 
 **预测时点：手术开始后 20分49秒。** 以下为标准化前的实际特征值。
 
@@ -78,12 +82,14 @@
 | 可判定窗口 / 其中阳性 | 95 / 28 |
 | 实验划分 | 训练集 |
 
-[下载手术 191 的原始有创 MAP 记录](https://api.vitaldb.net/b99dad3f4014193a276cf693e88decc6e6ace7e5)
+
 
 
 ## 手术 1038
 
 ### 模型输入与标签
+
+[下载手术 1038 的完整模型输入与标签（JSON）](https://raw.githubusercontent.com/nandalock/vitaldb-pgft/main/docs/data/examples/case-1038-pgft-input.json)
 
 **预测时点：手术开始后 20分39秒。** 以下为标准化前的实际特征值。
 
@@ -116,4 +122,4 @@
 | 可判定窗口 / 其中阳性 | 120 / 0 |
 | 实验划分 | 验证集 |
 
-[下载手术 1038 的原始有创 MAP 记录](https://api.vitaldb.net/240fa3a324c27da1a2efec1a31248c4fa55e88ce)
+
