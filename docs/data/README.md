@@ -12,6 +12,8 @@ VitalDB 是韩国首尔大学医院公开的术中监护数据库，包含 6,388
 
 196 种信号是全库目录，不是每台手术都有 196 种。下面三张表只展示 1 号手术的部分原始记录。
 
+**[打开 VitalDB 完整数据表](https://vitaldb-pgft-data-viewer.warm-lily-7739.chatgpt.site)**（需页面所有者登录 ChatGPT）。表格窗口内可上下、左右滚动。
+
 <details open>
 <summary><strong>病例表：1 号手术的登记信息</strong></summary>
 
