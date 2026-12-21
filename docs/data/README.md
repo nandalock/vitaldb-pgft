@@ -2,21 +2,57 @@
 
 ## VitalDB 有哪些数据
 
-VitalDB 是韩国首尔大学医院的公开术中监护数据库，包含 6,388 台非心脏手术。数据分为病例信息、术中监护和检验结果。病例表一行对应一台手术；监护记录按通道保存时间戳和读数；检验表一行对应一项检验结果。[数据论文](https://doi.org/10.1038/s41597-022-01411-5) · [官方字段说明](https://vitaldb.net/docs/?documentId=OpenDataset%2FOverview.md)
+VitalDB 是韩国首尔大学医院公开的术中监护数据库，包含 6,388 台非心脏手术。以 **1 号手术**为例：病例表里有一行登记信息，监护和检验结果则分别保存多条记录。三类数据都能按手术编号（`caseid`）对应起来。
 
-[下载 Excel：VitalDB 全字段与实验输入](https://raw.githubusercontent.com/nandalock/vitaldb-pgft/main/docs/data/vitaldb-fields.xlsx)。工作簿列出公开目录中的 74 个病例字段、196 个监护通道和 34 个检验项目，并标注本实验使用的信号。不同病例不一定都有同样的通道。
+| 数据 | 全库目录 | 每行是什么 |
+| --- | --- | --- |
+| 病例表 | 74 列（含病例编号） | 一台手术的登记信息 |
+| 监护记录 | 196 种监护信号（含数值和波形） | 对数值信号来说，是某个时刻的一次读数 |
+| 检验表 | 34 个检验项目 | 一次检验的结果 |
 
-**病例表原始记录节选**（保留 CSV 原字段和数值）
+196 种信号是全库目录，不是每台手术都有 196 种。下面三张表只展示 1 号手术的部分原始记录。
 
-<a href="./vitaldb-case-preview.png"><img src="./vitaldb-case-preview.png" alt="VitalDB 病例表原始记录节选" width="710"></a>
+<details open>
+<summary><strong>病例表：1 号手术的登记信息</strong></summary>
 
-表格和图片取自 VitalDB 公开数据或其处理结果，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；不包含合作医院数据。
+| 手术编号 | 年龄（岁） | 麻醉方式 | 手术开始时间（相对秒） |
+| --- | ---: | --- | ---: |
+| 1 | 77.0 | 全身麻醉 | 1668 |
+
+</details>
+
+<details>
+<summary><strong>监护记录：1 号手术的血压读数</strong></summary>
+
+| 记录时间（相对秒） | 有创平均动脉压（mmHg） |
+| ---: | ---: |
+| 1739.970 | 67 |
+| 1741.970 | 67 |
+| 1743.970 | 67 |
+| 1745.970 | 68 |
+
+这是同一台手术、同一种信号的 4 次原始读数，本段间隔约 2 秒，还未做分钟级处理。
+
+</details>
+
+<details>
+<summary><strong>检验表：1 号手术的检验结果</strong></summary>
+
+| 手术编号 | 检验时间（相对秒） | 检验项目 | 结果 |
+| --- | ---: | --- | ---: |
+| 1 | 3060 | pH | 7.46 |
+| 1 | 12609 | 血红蛋白（hb） | 13.4 |
+| 1 | 12614 | 肌酐（cr） | 0.88 |
+
+</details>
+
+[下载 Excel：VitalDB 全字段与实验输入](https://raw.githubusercontent.com/nandalock/vitaldb-pgft/main/docs/data/vitaldb-fields.xlsx) · [数据论文](https://doi.org/10.1038/s41597-022-01411-5) · [官方字段说明](https://vitaldb.net/docs/?documentId=OpenDataset%2FOverview.md)
 
 ## 数据获取
 
 数据来自 [VitalDB 开放数据库](https://vitaldb.net/dataset/?query=overview)。先从 [病例表](https://api.vitaldb.net/cases)读取年龄、麻醉方式和手术起止时间，再从[通道表](https://api.vitaldb.net/trks)按手术编号和通道名称找到对应的通道编号（`tid`），最后通过 `https://api.vitaldb.net/{tid}` 下载监护读数。
 
-筛选年龄 ≥18 岁、全身麻醉、记录的手术时长 ≥10 分钟且有有创平均动脉压（MAP）通道的病例，排除胸外科及血管手术。共逐台核验 2,476 台候选手术，检查监护通道和可用的时间窗。[筛选规则与核验记录](../vitaldb-data-audit.md)
+筛选年龄 ≥18 岁、全身麻醉、记录的手术时长 ≥10 分钟且有有创平均动脉压（MAP）通道的病例，排除胸外科及血管手术。共逐台核验 2,476 台候选手术，检查监护通道和可用的时间窗。[筛选规则与核验记录](https://github.com/nandalock/vitaldb-pgft/blob/main/docs/vitaldb-data-audit.md)
 
 ## 数据对齐
 
@@ -37,7 +73,20 @@ VitalDB 是韩国首尔大学医院的公开术中监护数据库，包含 6,388
 
 ### 病例 1 的完整输入窗口（标准化前）
 
-<a href="./vitaldb-model-input-preview.png"><img src="./vitaldb-model-input-preview.png" alt="5 个分钟点的四路信号和个人 MAP 参考" width="710"></a>
+<details>
+<summary><strong>展开查看：连续 5 个分钟点的模型输入</strong></summary>
+
+| 相对当前时点 | 有创 MAP | 心率（HR） | 血氧（SpO₂） | 呼末二氧化碳（EtCO₂） |
+| --- | ---: | ---: | ---: | ---: |
+| 前 4 分钟 | 131 | 113 | 100 | 32 |
+| 前 3 分钟 | 127 | 108 | 100 | 32 |
+| 前 2 分钟 | 125 | 104 | 100 | 32 |
+| 前 1 分钟 | 119 | 101 | 100 | 32 |
+| 当前 | 115 | 95 | 100 | 32 |
+
+此时距手术开始 1,212 秒。另有 15 条较早的有效 MAP 读数，中位数为 75 mmHg；中位数减当前 MAP 为 −40 mmHg，个人参考可用。这是模型输入，不是预测结果。
+
+</details>
 
 ## 数据划分
 
