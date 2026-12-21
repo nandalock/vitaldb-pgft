@@ -10,7 +10,7 @@
 
 ### 模型输入与标签
 
-[下载手术 65 的完整模型输入与标签（JSON）](https://raw.githubusercontent.com/nandalock/vitaldb-pgft/main/docs/data/examples/case-65-pgft-input.json)
+[查看手术 65 的分钟级监护数据（149 行）](./examples/case-65-minute-vitals.csv)
 
 **预测时点：手术开始后 20分32秒。** 以下为标准化前的实际特征值。
 
@@ -49,7 +49,7 @@
 
 ### 模型输入与标签
 
-[下载手术 191 的完整模型输入与标签（JSON）](https://raw.githubusercontent.com/nandalock/vitaldb-pgft/main/docs/data/examples/case-191-pgft-input.json)
+[查看手术 191 的分钟级监护数据（114 行）](./examples/case-191-minute-vitals.csv)
 
 **预测时点：手术开始后 20分49秒。** 以下为标准化前的实际特征值。
 
@@ -89,7 +89,7 @@
 
 ### 模型输入与标签
 
-[下载手术 1038 的完整模型输入与标签（JSON）](https://raw.githubusercontent.com/nandalock/vitaldb-pgft/main/docs/data/examples/case-1038-pgft-input.json)
+[查看手术 1038 的分钟级监护数据（129 行）](./examples/case-1038-minute-vitals.csv)
 
 **预测时点：手术开始后 20分39秒。** 以下为标准化前的实际特征值。
 
