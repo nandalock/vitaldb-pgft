@@ -118,7 +118,7 @@ VitalDB 是韩国首尔大学医院公开的术中监护数据库，包含 6,388
 
 **Wijnberge 等｜JAMA，2020。** 综合医学顶刊，HYPE 随机试验。预警联合处置流程组与常规管理组的低血压时间中位数分别为 **8.0 和 32.7 分钟**。这是低血压持续时间，不是预警提前量。[原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC7078808/)
 
-![HYPE 随机试验：每例术中低血压时间中位数](./figures/literature/hype-trial.svg)
+<p align="center"><img src="./figures/literature/hype-trial.svg" width="840" alt="HYPE 随机试验：每例术中低血压时间中位数"></p>
 
 **Ripollés-Melchor 等｜Anesthesiology，2025。** 28 家医院的随机试验未证实 HPI 指导的管理能降低术后中重度急性肾损伤发生率。[原文](https://pubmed.ncbi.nlm.nih.gov/39746186/)
 
@@ -128,9 +128,9 @@ VitalDB 是韩国首尔大学医院公开的术中监护数据库，包含 6,388
 
 **Zhu 等｜PLOS Medicine，2026。** 国际综合医学期刊，回顾性模型开发与外部验证。南京鼓楼医院团队用常规体征预测未来 5、10、15 分钟的低血压，再用 VitalDB 外部验证。5 分钟内部验证里，Transformer 比 XGBoost 检出更多阳性窗口，特异度则更低。[原文表 2](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1005024#pmed.1005024.t002)
 
-![Mulder 和 Zhu 两项研究的 5 分钟结果](./figures/literature/five-minute-comparison.svg)
+<p align="center"><img src="./figures/literature/five-minute-comparison.svg" width="840" alt="Mulder 和 Zhu 两项研究的 5 分钟结果"></p>
 
-[![Zhu 等原文图 1：数据、特征及预测流程](https://journals.plos.org/plosmedicine/article/figure/image?id=10.1371%2Fjournal.pmed.1005024.g001&size=inline)](https://doi.org/10.1371/journal.pmed.1005024.g001)
+<p align="center"><a href="https://doi.org/10.1371/journal.pmed.1005024.g001"><img src="https://journals.plos.org/plosmedicine/article/figure/image?id=10.1371%2Fjournal.pmed.1005024.g001&amp;size=inline" width="840" alt="Zhu 等原文图 1：数据、特征及预测流程"></a></p>
 
 原图：Zhu 等，*PLOS Medicine*，2026，[图 1](https://doi.org/10.1371/journal.pmed.1005024.g001)（CC BY，原图未改）。[图 3：院内和外部验证的 ROC 曲线](https://doi.org/10.1371/journal.pmed.1005024.g003)可对照查看。原文低血压定义要求持续至少 1 分钟；我们的分钟数据只能确认某个采样点低于阈值，不能直接套用论文分数。
 
@@ -142,7 +142,7 @@ VitalDB 是韩国首尔大学医院公开的术中监护数据库，包含 6,388
 
 **Chen 等｜npj Digital Medicine，2021。** 数字医学专业期刊。PHASE 先从分钟级监护记录学习生理时序表示，再将其迁移到另一数据集预测围术期不良事件。这为先在公共数据学习、再到目标医院验证提供了方法参考。[原文](https://www.nature.com/articles/s41746-021-00536-y)
 
-[![PHASE 原文图 1：生理信号表示与跨院迁移](https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41746-021-00536-y/MediaObjects/41746_2021_536_Fig1_HTML.png)](https://www.nature.com/articles/s41746-021-00536-y#Fig1)
+<p align="center"><a href="https://www.nature.com/articles/s41746-021-00536-y#Fig1"><img src="https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41746-021-00536-y/MediaObjects/41746_2021_536_Fig1_HTML.png" width="840" alt="PHASE 原文图 1：生理信号表示与跨院迁移"></a></p>
 
 原图：Chen 等，*npj Digital Medicine*，2021，[图 1](https://www.nature.com/articles/s41746-021-00536-y#Fig1)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，原图未改）。汇报时重点看 **b 图**：表示模型在来源医院训练，到目标医院后用于下游预测。
 
@@ -152,12 +152,12 @@ VitalDB 是韩国首尔大学医院公开的术中监护数据库，包含 6,388
 
 #### 研究一：个人血压参考能否改善短时预警
 
-![研究一：先比较监护输入，再固定输入比较三种融合方式](./figures/literature/study-one.svg)
+<p align="center"><img src="./figures/literature/study-one.svg" width="840" alt="研究一：双分支 Transformer、交叉注意力、个体化门控与 5 分钟风险"></p>
 
 先与当前 MAP 和近期 MAP 序列比较，再固定输入比较直接拼接、普通门控与个体化门控。只在当前 MAP ≥65 mmHg 时预测，在相近的每小时误报次数下比较新发事件检出率和提前量。[Aubouin-Pairault 等，Anesthesiology，2026：已发生的低血压不应算作提前预警](https://pubmed.ncbi.nlm.nih.gov/42246545/)
 
 #### 研究二：术中预警的跨院验证与适配
 
-![研究二：VitalDB 开发、院内独立验证、少量病例适配以及独立比较](./figures/literature/study-two.svg)
+<p align="center"><img src="./figures/literature/study-two.svg" width="840" alt="研究二：冻结时序编码器、提示学习、分类头微调与独立验证"></p>
 
-先锁定 VitalDB 模型，在合作医院做不微调的独立验证。院内标注满足要求后，再用少量患者做适配，并在未参与适配的患者上比较适配前后的表现。
+在 VitalDB 训练源院分类头。院内标注满足要求后，冻结时序编码器，在同一批未参与适配的院内患者上比较**直接迁移、仅微调分类头、提示学习加分类头微调**。
