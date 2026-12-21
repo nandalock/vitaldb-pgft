@@ -1,5 +1,7 @@
 # VitalDB 术中监护数据提取与处理
 
+**病例明细：** [手术 65](./vitaldb-case-examples.md#手术-65) · [手术 191](./vitaldb-case-examples.md#手术-191) · [手术 1038](./vitaldb-case-examples.md#手术-1038)
+
 ## VitalDB 有哪些数据
 
 VitalDB 是韩国首尔大学医院公开的术中监护数据库，包含 6,388 台非心脏手术。以 **1 号手术**为例：病例表里有一行登记信息，监护和检验结果则分别保存多条记录。三类数据都能按手术编号（`caseid`）对应起来。
