@@ -10,10 +10,6 @@ VitalDB 是韩国首尔大学医院的公开术中监护数据库，包含 6,388
 
 <a href="./vitaldb-case-preview.png"><img src="./vitaldb-case-preview.png" alt="VitalDB 病例表原始记录节选" width="710"></a>
 
-**病例 1 的完整输入窗口**（标准化前）
-
-<a href="./vitaldb-model-input-preview.png"><img src="./vitaldb-model-input-preview.png" alt="5 个分钟点的四路信号和个人 MAP 参考" width="710"></a>
-
 表格和图片取自 VitalDB 公开数据或其处理结果，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；不包含合作医院数据。
 
 ## 数据获取
@@ -38,6 +34,10 @@ VitalDB 是韩国首尔大学医院的公开术中监护数据库，包含 6,388
 - **近期监护序列：**取当前及之前 4 个分钟点的四路读数，作为一个 5 × 4 的输入窗口。只在四路记录完整且当前 MAP ≥65 mmHg 时预测。
 - **个人 MAP 参考：**取同一台手术中距当前第 −34 至 −5 分钟的 MAP。至少有 15 条有效读数时，计算中位数、中位数减当前 MAP 的差值及有效读数个数。有效读数不足时，只使用近期监护序列。门控调节个人参考对预测的影响，不改变 65 mmHg 的标签阈值。
 - **预测标签：**未来 5 个分钟点中，任一有效 MAP <65 mmHg 记为阳性；五点都有有效记录且均 ≥65 mmHg 记为阴性；其他情况不判定。未来读数不进入模型。单个分钟点低于阈值，不代表血压已连续低于阈值 1 分钟。
+
+### 病例 1 的完整输入窗口（标准化前）
+
+<a href="./vitaldb-model-input-preview.png"><img src="./vitaldb-model-input-preview.png" alt="5 个分钟点的四路信号和个人 MAP 参考" width="710"></a>
 
 ## 数据划分
 
