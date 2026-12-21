@@ -52,7 +52,29 @@ VitalDB 是韩国首尔大学医院公开的术中监护数据库，包含 6,388
 
 ## 数据获取
 
-数据来自 [VitalDB 开放数据库](https://vitaldb.net/dataset/?query=overview)。先从 [病例表](https://api.vitaldb.net/cases)读取年龄、麻醉方式和手术起止时间，再从[通道表](https://api.vitaldb.net/trks)按手术编号和通道名称找到对应的通道编号（`tid`），最后通过 `https://api.vitaldb.net/{tid}` 下载监护读数。
+### 术中监护数据
+
+| [① 查病例表](https://api.vitaldb.net/cases) | | [② 查监护目录](https://api.vitaldb.net/trks) | | [③ 下载监护读数](https://api.vitaldb.net/5e68ffda69677a28dca49f361e088903239fd1cf) |
+| :---: | :---: | :---: | :---: | :---: |
+| 找到手术编号 `caseid`<br>和手术起止时间 | **→** | 用手术编号和信号名<br>找到通道编号 `tid` | **→** | 用通道编号下载<br>时间与读数 |
+
+点框标题可打开 VitalDB 的原始数据接口。第 ③ 步链接以**病例 1 的有创平均动脉压（MAP）**为例。接口返回压缩 CSV。[VitalDB API 说明](https://vitaldb.net/docs/?documentId=API%2FWeb_API_OpenDataset.md)
+
+**检验数据单独获取：** [查检验表](https://api.vitaldb.net/labs) → 按同一个 `caseid` 筛选，直接得到检验时间、项目和结果。不经过监护目录。
+
+<details>
+<summary><strong>展开：病例 1 怎么从编号查到读数</strong></summary>
+
+| 从哪里查 | 病例 1 查到什么 |
+| --- | --- |
+| 病例表 | `caseid = 1`，手术开始时间 `opstart = 1668` 秒 |
+| 监护目录 | 用 `caseid = 1` 和 `Solar8000/ART_MBP` 找到这条血压记录的 `tid` |
+| 监护读数 | 用这个 `tid` 下载。原始记录中，相对时间 1739.970 秒的 MAP 为 67 mmHg |
+| 检验表 | 直接用 `caseid = 1` 筛选。例如相对时间 3060 秒有一条 pH 结果：7.46 |
+
+</details>
+
+### 本研究的病例筛选
 
 筛选年龄 ≥18 岁、全身麻醉、记录的手术时长 ≥10 分钟且有有创平均动脉压（MAP）通道的病例，排除胸外科及血管手术。共逐台核验 2,476 台候选手术，检查监护通道和可用的时间窗。[筛选规则与核验记录](https://github.com/nandalock/vitaldb-pgft/blob/main/docs/vitaldb-data-audit.md)
 
