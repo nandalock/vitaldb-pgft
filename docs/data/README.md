@@ -130,7 +130,7 @@ VitalDB 是韩国首尔大学医院公开的术中监护数据库，包含 6,388
 
 <p align="center"><img src="./figures/literature/five-minute-comparison.svg" width="840" alt="Mulder 和 Zhu 两项研究的 5 分钟结果"></p>
 
-<p align="center"><a href="https://doi.org/10.1371/journal.pmed.1005024.g001"><img src="https://journals.plos.org/plosmedicine/article/figure/image?id=10.1371%2Fjournal.pmed.1005024.g001&amp;size=inline" width="840" alt="Zhu 等原文图 1：数据、特征及预测流程"></a></p>
+<p align="center"><a href="https://journals.plos.org/plosmedicine/article/figure/image?download=&amp;id=10.1371%2Fjournal.pmed.1005024.g001&amp;size=large"><img src="https://journals.plos.org/plosmedicine/article/figure/image?download=&amp;id=10.1371%2Fjournal.pmed.1005024.g001&amp;size=large" width="840" alt="Zhu 等原文图 1：数据、特征及预测流程（高清 PNG）"></a></p>
 
 原图：Zhu 等，*PLOS Medicine*，2026，[图 1](https://doi.org/10.1371/journal.pmed.1005024.g001)（CC BY，原图未改）。[图 3：院内和外部验证的 ROC 曲线](https://doi.org/10.1371/journal.pmed.1005024.g003)可对照查看。原文低血压定义要求持续至少 1 分钟；我们的分钟数据只能确认某个采样点低于阈值，不能直接套用论文分数。
 
