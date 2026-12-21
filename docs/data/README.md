@@ -112,30 +112,28 @@ VitalDB 是韩国首尔大学医院公开的术中监护数据库，包含 6,388
 
 ### 术中低血压预警的临床研究
 
-Wijnberge 等在 *JAMA* 发表的 [HYPE 随机试验](https://pmc.ncbi.nlm.nih.gov/articles/PMC7078808/)中，将术中低血压预警与血流动力学处置流程结合。干预组每例低血压时间的中位数为 **8.0 分钟**，常规管理组为 **32.7 分钟**。这项试验比较的是整套预警与处置流程，不能单独归因于预警算法。
+![HYPE 随机试验：每例低血压时间中位数，预警联合处置组 8.0 分钟，常规管理组 32.7 分钟](./figures/literature/hype-trial.svg)
 
-随后，Ripollés-Melchor 等在 *Anesthesiology* 发表的[多中心随机试验](https://pubmed.ncbi.nlm.nih.gov/39746186/)中，未证实 HPI 指导的管理能降低术后中重度急性肾损伤的发生率。因此，本阶段先评估预警是否能在血压下降前检出风险，以及会带来多少误报。
+HYPE 比较的是预警**联合处置流程**。后续多中心随机试验未证实 HPI 指导的管理能减少术后中重度急性肾损伤。
+
+[HYPE 随机试验 · JAMA](https://pmc.ncbi.nlm.nih.gov/articles/PMC7078808/) · [多中心随机试验 · Anesthesiology](https://pubmed.ncbi.nlm.nih.gov/39746186/)
 
 ### 基于常规监护数据的短时预测
 
-Zhu 等在 [*PLOS Medicine*](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1005024) 发表的研究中，利用术中常规监护序列预测未来 **5、10 和 15 分钟**的低血压，在南京鼓楼医院数据上开发模型，并用 VitalDB 做外部验证。在 5 分钟的内部验证中，Transformer 与 XGBoost 的 AUROC 接近；Transformer 检出的阳性窗口更多，但也有更多阴性窗口被判为阳性。
+![5 分钟预测研究：HPI 与当前 MAP 的 AUROC；Transformer 与 XGBoost 的召回率和特异度](./figures/literature/five-minute-comparison.svg)
 
-Mulder 等在 [*Anesthesiology*](https://pubmed.ncbi.nlm.nih.gov/38558038/) 的研究发现，预测未来 5 分钟低血压时，仅用当前平均动脉压（MAP）的 AUROC 为 **0.88**，与 HPI 的 **0.89** 接近。因此，我们先用当前 MAP 和近期 MAP 序列建立基线，再看加入其他体征后，预警能不能进一步改善。
+仅用当前 MAP 已有较强区分能力。Zhu 等的 Transformer 在内部验证中检出更多阳性窗口，但特异度更低；他们另用 VitalDB 做了外部验证。
 
-### 术中监护信号的融合与跨院迁移
-
-Ghanem 等在 *Nature Biomedical Engineering* 发表的 [ORacle 研究](https://www.nature.com/articles/s41551-026-01847-9)中，用门控和交叉注意力区分患者生理状态与用药影响。现阶段没有确认可用的连续用药数据，不复刻其用药分支。我们关注的是：结合这名患者在本台手术中较早的血压记录，能不能帮助模型更好地综合当前血压和其他体征？
-
-Chen 等在 *npj Digital Medicine* 发表的 [PHASE 研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC8654960/)中，先从生理时序学习信号表示，再将其用于其他数据集的预测任务。我们先测清楚模型换到合作医院后性能变化多少，再验证少量院内病例能不能帮助它适应新的数据。
+[Mulder 等原文 · Anesthesiology](https://pubmed.ncbi.nlm.nih.gov/38558038/) · [Zhu 等表 2 · PLOS Medicine](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1005024#pmed.1005024.t002)
 
 ### 研究一：个人血压参考能否改善短时预警
 
-以最近 5 分钟的有创 MAP、心率、血氧饱和度和呼气末二氧化碳为输入。先比较**仅用当前 MAP、使用近期 MAP 序列、加入其他体征**三种情况，判断增益来自哪里。再让直接拼接、普通门控和个体化门控使用相同的监护数据和个人血压信息，检验改用门控后是否还有额外增益。
+![研究一设计：先比较监护输入，再固定输入比较三种融合方式](./figures/literature/study-one.svg)
 
-只在当前 MAP 不低于 65 mmHg 时发起预测，判断未来 5 分钟是否出现低于 65 mmHg 的读数。按手术时间顺序回放，在相近的每小时误报次数下，比较检出了多少新发低血压、比实际发生早多久。个人血压参考用于估计风险，不改变低血压阈值。现有 VitalDB 试跑尚未显示个体化门控有稳定增益。[新发事件评价的方法参考](https://pubmed.ncbi.nlm.nih.gov/42246545/)
+借鉴 [ORacle 的门控思路](https://www.nature.com/articles/s41551-026-01847-9#Fig4)，不复制其用药分支。个人参考参与融合，不改变 **65 mmHg** 的事件阈值。只在当前 MAP ≥65 mmHg 时预测；目前试跑尚未见稳定增益。[新发预警评价参考](https://pubmed.ncbi.nlm.nih.gov/42246545/)
 
-### 研究二：术中低血压预警的跨院验证与适配
+### 研究二：术中预警的跨院验证与适配
 
-在 VitalDB 上完成模型开发后，先核实合作医院的监护字段、采样规则和低血压标签。不使用合作医院数据更新模型，先在院内独立队列上评估，了解原模型直接迁移后会漏报多少、误报多少，以及风险分数是否需要重新校准。
+![研究二设计：VitalDB 开发、院内独立验证、少量病例适配以及独立比较](./figures/literature/study-two.svg)
 
-在取得足够的院内可标注病例后，保留预训练时序编码器，用少量病例学习提示参数并微调分类头。在未参与适配的患者中比较适配前后的预警表现，报告使用的院内病例数和性能变化。
+[PHASE](https://pmc.ncbi.nlm.nih.gov/articles/PMC8654960/) 提供了迁移生理时序表示的参考。先报告模型原样迁移的结果；有足够可用的院内标注后，再比较适配前后的表现。
