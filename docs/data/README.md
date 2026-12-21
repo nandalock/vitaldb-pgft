@@ -1,7 +1,5 @@
 # VitalDB 术中监护数据提取与处理
 
-**病例明细：** [手术 65](./vitaldb-case-examples.md#手术-65) · [手术 191](./vitaldb-case-examples.md#手术-191) · [手术 1038](./vitaldb-case-examples.md#手术-1038)
-
 ## VitalDB 有哪些数据
 
 VitalDB 是韩国首尔大学医院公开的术中监护数据库，包含 6,388 台非心脏手术。以 **1 号手术**为例：病例表里有一行登记信息，监护和检验结果则分别保存多条记录。三类数据都能按手术编号（`caseid`）对应起来。
@@ -64,7 +62,11 @@ VitalDB 是韩国首尔大学医院公开的术中监护数据库，包含 6,388
 
 筛选年龄 ≥18 岁、全身麻醉、记录的手术时长 ≥10 分钟且有有创平均动脉压（MAP）通道的病例，排除胸外科及血管手术。共逐台核验 2,476 台候选手术，检查监护通道和可用的时间窗。[筛选规则与核验记录](https://github.com/nandalock/vitaldb-pgft/blob/main/docs/vitaldb-data-audit.md)
 
-**入选病例示例：** [手术 65：远端胃切除术](./vitaldb-case-examples.md#手术-65) · [手术 191：子宫切除术](./vitaldb-case-examples.md#手术-191) · [手术 1038：肾切除术](./vitaldb-case-examples.md#手术-1038)
+**入选病例示例（点击查看明细）**
+
+- [手术 65：远端胃切除术](./vitaldb-case-examples.md#手术-65)
+- [手术 191：子宫切除术](./vitaldb-case-examples.md#手术-191)
+- [手术 1038：肾切除术](./vitaldb-case-examples.md#手术-1038)
 
 ## 数据对齐
 
